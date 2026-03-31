@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "components": [
+    "Microsoft.VisualStudio.Component.CoreEditor",
+    "Microsoft.VisualStudio.Workload.SSMSCore",
+    "Microsoft.VisualStudio.Component.IntelliCode",
+    "Microsoft.VisualStudio.Component.Roslyn.Compiler",
+    "Microsoft.VisualStudio.Component.Roslyn.LanguageServices",
+    "Component.VisualStudio.GitHub.Copilot",
+    "Microsoft.SSMS.Component.Copilot.SSMSAgent",
+    "Microsoft.SSMS.ComponentGroup.Copilot",
+    "Microsoft.SqlServer.Workload.SSMS.AI",
+    "Microsoft.VisualStudio.Component.TeamExplorer.MinGit",
+    "Microsoft.SSMS.Component.Core"
+  ],
+  "extensions": []
+}

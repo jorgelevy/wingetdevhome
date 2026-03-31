@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+
+properties:
+  resources:
+    # Dev Tools
+    - resource: Microsoft.Windows.Developer/DeveloperMode # Enable Developer Mode
+      directives:
+        description: Enable Developer Mode
+        allowPrerelease: true
+      settings:
+        Ensure: Present
+    - resource: Microsoft.Windows.Settings/WindowsSettings
+      directives:
+        allowPrerelease: true
+        description: Modify Windows Settings
+        securityContext: elevated
+      settings:
+        AppColorMode: Dark
+        DeveloperMode: true
+        SystemColorMode: Dark #Orange bright
+        # TaskbarAlignment: Left
+    - resource: Microsoft.WinGet.DSC/WinGetPackage # Visual Studio Enterprise 2026
+      # https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio?view=visualstudio#use-winget-to-install-or-modify-visual-studio
+      # winget search VisualStudio
+      id: vsPackage
+      directives:
+        description: Visual Studio Enterprise 2026
+        allowPrerelease: true
+      settings:
+        id: Microsoft.VisualStudio.Enterprise
+        source: winget
+    - resource: Microsoft.VisualStudio.DSC/VSComponents # Install Visual Studio Enterprise workloads
+      # ProductId:               https://learn.microsoft.com/en-us/visualstudio/install/workload-and-component-ids?view=visualstudio
+      # Product and Channel IDs: https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio?view=visualstudio#product-and-channel-ids
+      # ChannelId:               https://learn.microsoft.com/en-us/visualstudio/install/command-line-parameter-examples?view=visualstudio#using---channeluri
+      # Workload and component IDs: https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-enterprise?view=visualstudio
+      # https://learn.microsoft.com/en-us/visualstudio/install/workload-and-component-ids
+      # https://learn.microsoft.com/en-us/visualstudio/install/command-line-parameter-examples?view=visualstudio#using---channeluri
+      # https://github.com/microsoft/VisualStudioDSC/tree/main?tab=readme-ov-file
+      dependsOn:
+        - vsPackage
+      directives:
+        description: Install Visual Studio Enterprise workloads
+        allowPrerelease: true
+      settings:
+        productId: Microsoft.VisualStudio.Product.Enterprise  # https://learn.microsoft.com/en-us/visualstudio/install/workload-and-component-ids?view=visualstudio
+        channelId: VisualStudio.18.Stable                     # https://learn.microsoft.com/en-us/visualstudio/install/command-line-parameter-examples?view=visualstudio#using---channeluri
+        components:
+          - Microsoft.VisualStudio.Workload.CoreEditor
+          - Microsoft.VisualStudio.Workload.NetWeb # ASP.NET and web development
+          - Microsoft.VisualStudio.Workload.Azure # Azure development
+          - Microsoft.VisualStudio.Workload.Python #Python development
+          - Microsoft.VisualStudio.Workload.Node # Node.js development
+          - Microsoft.VisualStudio.Workload.NetCrossPlat # .NET Multi-platform App UI development
+          - Microsoft.VisualStudio.Workload.ManagedDesktop #.NET desktop development
+          - Microsoft.VisualStudio.Workload.Universal # Universal Windows Platform development
+          - Microsoft.VisualStudio.Workload.Data # Azure development
+          - Microsoft.VisualStudio.Workload.DataScience # Data science and analytical applications
+          - Microsoft.VisualStudio.Workload.VisualStudioExtension # Visual Studio extension development
+          - Microsoft.VisualStudio.Workload.Office # Office/SharePoint development
+          #- Microsoft.VisualStudio.Workload.ManagedGame # Game development with Unity
+          #- Microsoft.VisualStudio.Workload.NativeCrossPlat # Linux and embedded development with C++
+          #- Microsoft.VisualStudio.Workload.NativeDesktop #Desktop development with C++
+          #- Microsoft.VisualStudio.Workload.NativeGame # Game development with C++
+          #- Microsoft.VisualStudio.Workload.NativeMobile # Mobile development with C++
+          ## Components
+          - Microsoft.VisualStudio.Component.IntelliCode
+          - Microsoft.VisualStudio.Component.LiveUnitTesting
+          - Microsoft.NetCore.Component.Runtime.8.0
+          - Microsoft.NetCore.Component.Runtime.9.0
+  # winget install --id Microsoft.VisualStudio.Enterprise --override "--passive --config my.vsconfig"
+  # winget install --id Microsoft.VisualStudio.Enterprise.Insiders --override "--passive --config my.vsconfig"
+  configurationVersion: 0.2.0
